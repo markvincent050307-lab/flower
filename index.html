@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Marienel 💖</title>
+
+  <!-- ===================== CSS ===================== -->
+  <style>
+    /* ---------- GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: background 0.5s ease;
+    }
+
+    body.night {
+      background: linear-gradient(180deg, #2b0a3d, #5a1b5f);
+    }
+
+    /* ---------- HEARTS ---------- */
+    .heart {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: rgba(255,255,255,0.8);
+      transform: rotate(45deg);
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -7px; left: 0; }
+    .heart::after { left: -7px; top: 0; }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(45deg); opacity: 1; }
+      to { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* ---------- CONFETTI ---------- */
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 14px;
+      background: hsl(var(--hue), 90%, 60%);
+      top: -20px;
+      animation: confettiFall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ---------- CARD ---------- */
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(14px);
+      border-radius: 25px;
+      padding: 30px;
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+
+    /* ---------- FLOWER ---------- */
+    .flower {
+      margin: 20px auto;
+      width: 140px;
+      height: 140px;
+      position: relative;
+      animation: sway 4s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%,100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    .petal {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: #ff4d6d;
+      border-radius: 0 70px 70px 70px;
+      transform-origin: bottom right;
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg); }
+    .petal:nth-child(2) { transform: rotate(60deg); }
+    .petal:nth-child(3) { transform: rotate(120deg); }
+    .petal:nth-child(4) { transform: rotate(180deg); }
+    .petal:nth-child(5) { transform: rotate(240deg); }
+    .petal:nth-child(6) { transform: rotate(300deg); }
+
+    .center {
+      position: absolute;
+      top: 45px;
+      left: 45px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #fff;
+      animation: pulse 2s infinite;
+    }
+
+    .center img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    /* ---------- TEXT ---------- */
+    h1 { font-size: 1.7rem; margin-bottom: 10px; }
+    p { min-height: 60px; margin-bottom: 15px; }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 25px;
+      color: #fff;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    .toggle { background: transparent; border: 1px solid #fff; }
+
+    /* ---------- POPUP ---------- */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+    }
+
+    .popup-content {
+      background: #ff4d6d;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      width: 85%;
+      max-width: 320px;
+    }
+
+    /* ---------- MOBILE ---------- */
+    @media(max-width:600px){
+      h1{font-size:1.5rem}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HTML ===================== -->
+  <div class="card">
+    <h1>Happy Valentine’s 💖</h1>
+    <p id="message">Tap reveal when you’re ready…</p>
+
+    <div class="flower" id="flower">
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="center">
+        <!-- PUT YOUR CRUSH PHOTO HERE -->
+        <img src="17f5751b-b6ae-4e40-a21d-6f0c4987f7ab.jpg" alt="crush">
+      </div>
+    </div>
+
+    <button id="reveal">Reveal Message</button>
+    <button class="toggle" id="mode">🌙 Night Mode</button>
+  </div>
+
+  <!-- POPUP -->
+    <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>So… what do you say? 💕</h3>
+      <button onclick="answer('Yes 💖')">Yes</button>
+      <button onclick="answer('Maybe 😊')">Maybe</button>
+      <button onclick="answer('Smile 😄')">Smile</button>
+    </div>
+  </div>
+
+  <!-- RESPONSE POPUP -->
+  <div class="popup" id="responsePopup">
+    <div class="popup-content" id="responseContent">
+      <p id="responseText"></p>
+      <button onclick="closeResponse()">Close 💖</button>
+    </div>
+  </div>
+      <button class="toggle" id="musicBtn">🎵 Play Music</button>
+  </div>
+
+  <!-- SOFT BACKGROUND MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2023/03/16/audio_8b6f7a9a2f.mp3" type="audio/mpeg">
+  </audio>
+
+    <!-- SOUNDS -->
+  <audio id="yesSound" src="https://cdn.pixabay.com/audio/2022/03/10/audio_6c3b7a0f0c.mp3"></audio>
+  <audio id="maybeSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_cfa6c72b8a.mp3"></audio>
+  <audio id="smileSound" src="https://cdn.pixabay.com/audio/2022/03/22/audio_0c2c6c4d1b.mp3"></audio>
+
+  <!-- ===================== JS ===================== -->
+  <script>
+    const messages = [
+      "I like you… more than I should 💕",
+      "You make my days brighter 🌸",
+      "this would be the start of something beautiful…",
+      "I want to court and pursue you 💖",
+      "I don’t know where this goes…",
+      "But I hope it starts with us 💖"
+    ];
+
+    let i = 0;
+    const msg = document.getElementById('message');
+    const popup = document.getElementById('popup');
+    const responsePopup = document.getElementById('responsePopup');
+    const responseText = document.getElementById('responseText');
+
+    document.getElementById('reveal').onclick = () => {
+      if (i < messages.length) {
+        msg.textContent = messages[i];
+        spawnHearts(20);
+        i++;
+        if (i === messages.length) {
+          setTimeout(() => {
+            popup.style.display = 'flex';
+          }, 1200);
+        }
+      }
+    };
+
+    document.getElementById('mode').onclick = () => {
+      document.body.classList.toggle('night');
+    };
+
+    function answer(choice) {
+      popup.style.display = 'none';
+      let response = '';
+      let soundId = '';
+
+      if (choice === 'Yes 💖') {
+        response = 'You just made my heart so happy 💖 Thank you for saying yes!';
+        soundId = 'yesSound';
+        launchConfetti();
+      } else if (choice === 'Maybe 😊') {
+        response = 'I’ll gladly wait… just knowing there’s a chance makes me smile 😊';
+        soundId = 'maybeSound';
+      } else if (choice === 'Smile 😄') {
+        response = 'That smile already means a lot to me 😄';
+        soundId = 'smileSound';
+      }
+
+      msg.textContent = response;
+      responseText.textContent = response;
+      responsePopup.style.display = 'flex';
+      document.getElementById(soundId).play();
+      spawnHearts(50);
+    }
+
+    function closeResponse() {
+      responsePopup.style.display = 'none';
+    }
+
+    function spawnHearts(n) {
+      for (let j = 0; j < n; j++) {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.animationDuration = 3 + Math.random() * 3 + 's';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+      }
+    }
+
+    function launchConfetti() {
+      for (let c = 0; c < 120; c++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.animationDuration = 2 + Math.random() * 3 + 's';
+        conf.style.setProperty('--hue', Math.random() * 360);
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 5000);
+      }
+    }
+
+    document.addEventListener('mousemove', e => {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = e.clientX + 'px';
+      h.style.top = e.clientY + 'px';
+      h.style.animationDuration = '2s';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 2000);
+    });
+
+    setInterval(() => spawnHearts(2), 1500);
+  </script>
+</body>
+</html>
